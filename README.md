@@ -57,12 +57,16 @@ Inspired by [Martin Argalaš's videos](https://www.youtube.com/@martinargalas1).
 
 The cards and the editor (Dashboard Studio) are [Glass Cards](https://github.com/martinargalas/glass-cards) by Martin Argalaš (MIT). They are installed from his repository, not copied here.
 
+## Licence
+
+[MIT](LICENSE)
+
 ---
 
 Powered by [www.aetostechlabs.com](https://www.aetostechlabs.com)
 
 ## Tests and releases
 
-GitHub Actions checks every pull request: the integration's tests, Home Assistant's own validation, and a real Home Assistant with Glass Cards where a browser uses the editor and Smart Home at PC, tablet and phone size.
+GitHub Actions checks every pull request: the integration's tests, Home Assistant's own validation, the Marketplace's (HACS) validation, and a real Home Assistant with Glass Cards where a browser uses the editor and Smart Home at PC, tablet and phone size.
 
 To release, raise `version` in `custom_components/aetosone_glass_home/manifest.json` and merge. Once the tests on `main` pass, a GitHub release with that version is made, and the Marketplace offers it as an update.
