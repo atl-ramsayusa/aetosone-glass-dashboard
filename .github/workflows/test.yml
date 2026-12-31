@@ -1,0 +1,56 @@
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  unit:
+    name: Integration tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+          cache-dependency-glob: tests/requirements.txt
+      - run: uv venv && uv pip install -r tests/requirements.txt
+      - run: .venv/bin/python -m pytest -q
+
+  browser:
+    name: Edit opens the editor in a real Home Assistant
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.14"
+          cache-dependency-glob: e2e/requirements.txt
+      - run: uv venv && uv pip install -r e2e/requirements.txt
+      - run: .venv/bin/playwright install --with-deps chromium
+      - run: .venv/bin/python -m pytest -v -s e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screenshots
+          path: e2e/output
+          if-no-files-found: ignore
+
+  validate:
+    name: Home Assistant validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: home-assistant/actions/hassfest@master
