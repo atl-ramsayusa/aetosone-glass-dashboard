@@ -1,8 +1,9 @@
 # glassdoor-dashboard
 
-**AetosOne Glass Home**: a Home Assistant integration with two parts.
+**AetosOne Glass Home**: a Home Assistant integration with three parts.
 
 - **Glass Studio**, a sidebar page that opens your dashboards in the visual editor of Glass Cards.
+- **Smart Home**, a dashboard that builds itself: every device, by room, and it follows your home.
 - **Glass Home**, a ready-made glass-style wall-tablet dashboard. Optional.
 
 ![The dashboard at night](docs/images/night.jpg)
@@ -25,6 +26,22 @@ Glass Home lists the devices of one home. Cards for devices you do not have show
 - [All the steps](docs/glass-home-dashboard.md): devices, camera, building it by hand or with AI, changing it, undoing it
 - [The dashboard](custom_components/aetosone_glass_home/dashboard.yaml)
 
+## Smart Home
+
+![Smart Home](docs/images/smart-home.png)
+
+Add it under **Settings > Dashboards > Add dashboard > Smart Home**.
+
+- Clock, weather, calendars and people.
+- Badges with live counts, by category (lights, climate, security…) and by room. A badge opens its devices.
+- **All devices**: search, filters, and a pop-up with everything known about a device: its controls, readings, battery, model and software.
+- A device you add, rename, move to another room or remove in Home Assistant changes here by itself.
+- The pencil button opens its settings: the look, what is shown, the order of rooms, favourites, and devices to leave out.
+
+Home Assistant stores only those settings, so Glass Studio can't edit its cards one by one. For that, use Glass Home or a dashboard of your own.
+
+A device goes under its room once it has one: open its details, then **Choose a room, rename or automate**.
+
 ## Tests
 
 With Python 3.14:
@@ -46,6 +63,6 @@ Powered by [www.aetostechlabs.com](https://www.aetostechlabs.com)
 
 ## Tests and releases
 
-GitHub Actions checks every pull request: the integration's tests, Home Assistant's own validation, and a real Home Assistant with Glass Cards where a browser presses **Edit** at PC, tablet and phone size.
+GitHub Actions checks every pull request: the integration's tests, Home Assistant's own validation, and a real Home Assistant with Glass Cards where a browser uses the editor and Smart Home at PC, tablet and phone size.
 
 To release, raise `version` in `custom_components/aetosone_glass_home/manifest.json` and merge. Once the tests on `main` pass, a GitHub release with that version is made, and the Marketplace offers it as an update.

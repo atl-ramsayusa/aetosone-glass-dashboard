@@ -1,4 +1,4 @@
-from homeassistant.components.frontend import DATA_PANELS
+from homeassistant.components.frontend import DATA_EXTRA_MODULE_URL, DATA_PANELS
 from homeassistant.components.lovelace.const import LOVELACE_DATA
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.data_entry_flow import FlowResultType
@@ -84,6 +84,16 @@ async def test_the_studio_page(hass, hass_client):
     assert await hass.config_entries.async_reload(entry.entry_id)
     await hass.config_entries.async_unload(entry.entry_id)
     assert STUDIO_URL_PATH not in hass.data[DATA_PANELS]
+
+
+async def test_smart_home_is_offered(hass, hass_client):
+    entry = await _add(hass, dashboard=False)
+    (url,) = [u for u in hass.data[DATA_EXTRA_MODULE_URL].urls if "smart-home" in u]
+    code = await (await hass_client()).get(url)
+    assert code.status == 200
+    assert "ll-strategy-dashboard-aetosone-smart-home" in await code.text()
+    await hass.config_entries.async_unload(entry.entry_id)
+    assert url not in hass.data[DATA_EXTRA_MODULE_URL].urls
 
 
 async def test_an_entry_from_0_1_keeps_its_dashboard(hass):
