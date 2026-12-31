@@ -30,6 +30,12 @@ SCREENS = {
 }
 
 
+def _get(path, token):
+    request = urllib.request.Request(URL + path, headers={"Authorization": f"Bearer {token}"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
 def _post(path, data, token=None, form=False):
     body = urllib.parse.urlencode(data) if form else json.dumps(data)
     headers = {} if form else {"Content-Type": "application/json"}
@@ -93,7 +99,12 @@ def _onboard(process):
     flow = _post("/api/config/config_entries/flow", {"handler": "aetosone_glass_home"}, token)
     entry = _post(f"/api/config/config_entries/flow/{flow['flow_id']}", {"dashboard": True}, token)
     assert entry["type"] == "create_entry"
-    return tokens
+    # the first start installs packages; pages opened meanwhile stay on Home Assistant's "Loading"
+    for _ in range(300):
+        if _get("/api/config", token)["state"] == "RUNNING":
+            return tokens
+        time.sleep(1)
+    pytest.fail("Home Assistant did not finish starting")
 
 
 @pytest.fixture(scope="session")
@@ -118,6 +129,7 @@ def open_page(browser, tokens, request):
 
     yield _open
     for context in contexts:
+        print(context.pages[0].url, context.pages[0].locator("body").aria_snapshot()[:1500], sep="\n")
         context.pages[0].screenshot(path=OUTPUT / f"{request.node.name}.png")
         context.close()
 
