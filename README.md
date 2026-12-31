@@ -11,7 +11,7 @@ A Home Assistant integration with three parts.
 ## Install
 
 1. Install [Glass Cards](https://github.com/martinargalas/glass-cards) from the Marketplace (HACS): add its link, type **Dashboard**.
-2. Add `https://github.com/atl-ramsayusa/glassdoor-dashboard` the same way, type **Integration**, and download **Aetosone-Glass-dashboard**.
+2. Add `https://github.com/atl-ramsayusa/aetosone-glass-dashboard` the same way, type **Integration**, and download **Aetosone-Glass-dashboard**.
 3. Restart Home Assistant.
 4. **Settings > Devices & services > Add integration > Aetosone-Glass-dashboard**.
 

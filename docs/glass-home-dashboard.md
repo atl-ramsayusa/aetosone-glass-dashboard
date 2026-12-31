@@ -67,7 +67,7 @@ Choose one way.
 
 It adds the finished dashboard to the sidebar. Use it on a new machine, or to start over.
 
-1. **Settings > Marketplace**, add `https://github.com/atl-ramsayusa/glassdoor-dashboard`, type **Integration**, then download **Aetosone-Glass-dashboard**.
+1. **Settings > Marketplace**, add `https://github.com/atl-ramsayusa/aetosone-glass-dashboard`, type **Integration**, then download **Aetosone-Glass-dashboard**.
 2. Restart Home Assistant.
 3. **Settings > Devices & services > Add integration > Aetosone-Glass-dashboard**.
 

@@ -11,10 +11,10 @@
     "lovelace",
     "panel_custom"
   ],
-  "documentation": "https://github.com/atl-ramsayusa/glassdoor-dashboard/blob/main/docs/glass-home-dashboard.md",
+  "documentation": "https://github.com/atl-ramsayusa/aetosone-glass-dashboard/blob/main/docs/glass-home-dashboard.md",
   "integration_type": "service",
   "iot_class": "calculated",
-  "issue_tracker": "https://github.com/atl-ramsayusa/glassdoor-dashboard/issues",
+  "issue_tracker": "https://github.com/atl-ramsayusa/aetosone-glass-dashboard/issues",
   "single_config_entry": true,
   "version": "0.3.1"
 }
