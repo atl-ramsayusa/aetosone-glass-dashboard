@@ -1,6 +1,9 @@
 # glassdoor-dashboard
 
-**AetosOne Glass Home**: a glass-style wall-tablet dashboard, installed as a Home Assistant integration.
+**AetosOne Glass Home**: a Home Assistant integration with two parts.
+
+- **Glass Studio**, a sidebar page that opens your dashboards in the visual editor of Glass Cards.
+- **Glass Home**, a ready-made glass-style wall-tablet dashboard. Optional.
 
 ![The dashboard at night](docs/images/night.jpg)
 
@@ -11,9 +14,13 @@
 3. Restart Home Assistant.
 4. **Settings > Devices & services > Add integration > AetosOne Glass Home**.
 
-**Glass Home** appears in the sidebar. You can edit it like any other dashboard.
+   Leave **Add the Glass Home dashboard** off if you already have a dashboard at `/glass-home`. Yours stays as it is.
 
-The dashboard lists the devices of one home. Cards for devices you do not have show as unavailable or missing until you change them to yours.
+**Glass Studio** appears in the sidebar for administrators. Select **Edit** beside a dashboard to open it in the editor.
+
+![The Glass Studio page](docs/images/glass-studio.png)
+
+Glass Home lists the devices of one home. Cards for devices you do not have show as unavailable or missing until you change them to yours.
 
 - [All the steps](docs/glass-home-dashboard.md): devices, camera, building it by hand or with AI, changing it, undoing it
 - [The dashboard](custom_components/aetosone_glass_home/dashboard.yaml)
@@ -29,7 +36,9 @@ pytest
 
 ## Credit
 
-The cards are [Glass Cards](https://github.com/martinargalas/glass-cards) by Martin Argalaš (MIT). They are installed from his repository, not copied here.
+Inspired by [Martin Argalaš's videos](https://www.youtube.com/@martinargalas1).
+
+The cards and the editor (Dashboard Studio) are [Glass Cards](https://github.com/martinargalas/glass-cards) by Martin Argalaš (MIT). They are installed from his repository, not copied here.
 
 ---
 

@@ -71,9 +71,9 @@ It adds the finished dashboard to the sidebar. Use it on a new machine, or to st
 2. Restart Home Assistant.
 3. **Settings > Devices & services > Add integration > AetosOne Glass Home**.
 
-It does not replace a dashboard that already uses the address `/glass-home`; it stops and tells you.
-If you made Glass Home by hand before, delete it first.
-Removing the integration deletes its dashboard, including your changes.
+It never replaces a dashboard that already uses the address `/glass-home`. If you made Glass Home by hand,
+turn **Add the Glass Home dashboard** off: you get the Glass Studio page and keep your dashboard.
+Removing the integration deletes the dashboard it added, including your changes. It leaves yours alone.
 
 ### B. By hand
 
@@ -101,7 +101,7 @@ The Glass Cards project has the full series:
 
 ## 5. Change it
 
-- **By sight:** add `?glass-studio` to the address, so it ends in `/glass-home/home?glass-studio`. Dashboard Studio opens.
+- **By sight:** open **Glass Studio** in the sidebar and select **Edit** beside the dashboard. Without the integration, add `?glass-studio` to the address, so it ends in `/glass-home/home?glass-studio`. Either way Dashboard Studio opens. **Save** stores your changes in Home Assistant.
 - **As text:** pencil > menu > **Raw configuration editor**.
 - **Name a switch:** change `name: Switch 1` to what it controls. It appears in Overview, Devices and Activity.
 - **Add a room:** add its button to the bottom dock and a panel with its cards, as Office has.
@@ -117,7 +117,7 @@ Keep the changes in this repository too: copy the raw configuration into `dashbo
 
 ## Undo it
 
-1. **Settings > Dashboards**: delete **Glass Home**. If the integration made it, delete the integration instead.
+1. **Settings > Dashboards**: delete **Glass Home**. If the integration made it, delete the integration instead; that also removes the Glass Studio page.
 2. **Settings > Devices & services**: delete the entries from steps 2 and 3 that you do not want.
 3. **Settings > Marketplace**: remove Glass Cards.
 

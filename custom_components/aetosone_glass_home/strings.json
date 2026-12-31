@@ -2,23 +2,29 @@
   "config": {
     "step": {
       "user": {
-        "title": "Glass Home",
-        "description": "This adds the Glass Home dashboard to the sidebar. It needs Glass Cards from the Marketplace."
+        "title": "Glass Studio and Glass Home",
+        "description": "This adds the Glass Studio page to the sidebar, which opens your dashboards in the Glass Cards editor. It needs Glass Cards from the Marketplace.",
+        "data": {
+          "dashboard": "Add the Glass Home dashboard"
+        },
+        "data_description": {
+          "dashboard": "A ready-made wall-tablet dashboard at /glass-home. Leave this off if you already have one there; it stays as it is."
+        }
       }
     },
-    "abort": {
-      "address_taken": "A dashboard at /glass-home already exists. Delete or rename it first, then add this integration again."
+    "error": {
+      "address_taken": "You already have a dashboard at /glass-home. Turn this off to keep it, and Glass Studio can edit it."
     }
   },
   "exceptions": {
     "address_taken": {
-      "message": "Another dashboard already uses the address /glass-home."
+      "message": "Something else already uses the address /{path}."
     }
   },
   "issues": {
     "glass_cards_missing": {
       "title": "Glass Cards is not installed",
-      "description": "The Glass Home dashboard needs Glass Cards. Open Settings > Marketplace > Add from link, paste {url}, install Glass Cards, then reload this integration and the browser."
+      "description": "Glass Studio and the Glass Home dashboard need Glass Cards. Open Settings > Marketplace > Add from link, paste {url}, install Glass Cards, then reload this integration and the browser."
     }
   }
 }

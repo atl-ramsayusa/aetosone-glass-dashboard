@@ -7,12 +7,14 @@
   "config_flow": true,
   "dependencies": [
     "frontend",
-    "lovelace"
+    "http",
+    "lovelace",
+    "panel_custom"
   ],
   "documentation": "https://github.com/atl-ramsayusa/glassdoor-dashboard/blob/main/docs/glass-home-dashboard.md",
   "integration_type": "service",
   "iot_class": "calculated",
   "issue_tracker": "https://github.com/atl-ramsayusa/glassdoor-dashboard/issues",
   "single_config_entry": true,
-  "version": "0.1.1"
+  "version": "0.2.0"
 }
