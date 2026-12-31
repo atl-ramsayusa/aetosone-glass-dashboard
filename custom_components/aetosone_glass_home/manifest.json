@@ -1,0 +1,18 @@
+{
+  "domain": "aetosone_glass_home",
+  "name": "AetosOne Glass Home",
+  "codeowners": [
+    "@atl-ramsayusa"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "frontend",
+    "lovelace"
+  ],
+  "documentation": "https://github.com/atl-ramsayusa/glassdoor-dashboard/blob/main/docs/glass-home-dashboard.md",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/atl-ramsayusa/glassdoor-dashboard/issues",
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

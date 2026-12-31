@@ -1,0 +1,261 @@
+title: Home
+views:
+  - title: Home
+    path: home
+    type: panel
+    cards:
+      - type: custom:glass-dashboard
+        preset: single
+        look: apple-home
+        appearance: sun
+        accent: teal
+        wallpaper: glass:room-brown-day
+        dark: { wallpaper: glass:room-brown-night }
+        padding: 12px 24px 8px
+        responsive:
+          mobile: { padding: 12px 14px 16px }
+        overlay:
+          - type: custom:glass-dock
+            side: left
+            indicator: accent
+            items:
+              - { icon: mdi:home-variant-outline, name: Home, home: true }
+              - { icon: mdi:cctv, name: Security, link: "#security" }
+              - { icon: mdi:devices, name: Devices, link: "#devices" }
+              - { icon: mdi:timeline-clock-outline, name: Activity, link: "#activity" }
+              - { icon: mdi:bell-outline, name: Alerts, link: "#alerts" }
+            responsive:
+              mobile: { side: bottom, compact: true, labels: true }
+          - type: custom:glass-dock
+            group: aetosone_room
+            indicator: light
+            labels: true
+            show_icons: false
+            items:
+              - { icon: mdi:home-outline, name: Overview, id: overview }
+              - { icon: mdi:desk, name: Office, id: office }
+              - { icon: mdi:television, name: TVs, id: tvs }
+            responsive:
+              mobile: { side: top, scroll: true, compact: true, show_icons: true, labels: false, stretch: true }
+          - type: custom:glass-popup
+            hash: "#security"
+            name: Security
+            icon: mdi:cctv
+            fit: dashboard
+            header: false
+            cards:
+              - { type: custom:glass-popup-header, name: Security, icon: mdi:cctv }
+              - type: custom:glass-panel
+                glass: none
+                padding: 0
+                height: 100%
+                cards:
+                  - type: custom:glass-camera
+                    glass: home
+                    height: 100%
+                    fit: contain
+                    badge_glass: liquid-gl
+                    show_events: false
+                    show_timeline: false
+                    show_switcher: false
+                    show_controls: false
+                    aspect_ratio: 2/1
+                    cameras: [&cam { camera: camera.front_door, name: Front door, icon: mdi:door, live_card: { type: picture-entity, entity: camera.front_door, show_name: false, show_state: false, camera_view: live } }]
+          - type: custom:glass-popup
+            hash: "#devices"
+            name: Devices
+            icon: mdi:devices
+            fit: dashboard
+            header: false
+            bottom_menu: hidden
+            cards:
+              - type: custom:glass-popup-header
+                icon: mdi:devices
+                responsive: { mobile: { icon_place: inline } }
+                cards:
+                  - type: custom:glass-tabs
+                    group: aetosone_devices
+                    style: chips
+                    responsive: { mobile: { style: dropdown, stretch: true } }
+                    tabs:
+                      - { id: all, name: All devices, short_name: Devices }
+                      - { id: switches, name: Switches, icon: mdi:light-switch }
+                      - { id: media, name: Media, icon: mdi:speaker }
+              - type: custom:glass-panel
+                glass: none
+                padding: 0 6px
+                gap: 26
+                card_size: { height: auto }
+                empty: No devices here
+                cards:
+                  - &grp
+                    type: custom:glass-panel
+                    glass: none
+                    title: Switches
+                    icon: mdi:light-switch
+                    count: true
+                    layout: grid
+                    min_column_width: 168
+                    row_height: 150
+                    gap: 14
+                    visibility:
+                      - condition: or
+                        conditions: [{ condition: select, group: aetosone_devices, id: all }, { condition: select, group: aetosone_devices, id: switches }]
+                    responsive: { mobile: { layout: row, scroll: true, item_width: 150, scroll_bleed: 19 } }
+                    cards:
+                      - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_1, name: Switch 1, icon: mdi:light-switch, size: small }
+                      - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_2, name: Switch 2, icon: mdi:light-switch, size: small }
+                      - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_3, name: Switch 3, icon: mdi:light-switch, size: small }
+                      - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_4, name: Switch 4, icon: mdi:light-switch, size: small }
+                      - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_5, name: Switch 5, icon: mdi:light-switch, size: small }
+                      - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_6, name: Switch 6, icon: mdi:light-switch, size: small }
+                      - { type: custom:glass-tile, entity: light.ws_wp_6ch_relay_rgb_led, name: Relay board LED, icon: mdi:led-on, size: small, tap_opens: panel }
+                  - <<: *grp
+                    title: Media
+                    icon: mdi:speaker
+                    visibility:
+                      - condition: or
+                        conditions: [{ condition: select, group: aetosone_devices, id: all }, { condition: select, group: aetosone_devices, id: media }]
+                    cards:
+                      - { type: custom:glass-tile, entity: media_player.office_speaker, name: Office speaker, icon: mdi:speaker, size: small, tap_opens: panel }
+                      - { type: custom:glass-tile, entity: media_player.samsung_the_frame_50, name: Samsung Frame, icon: mdi:television, size: small }
+                      - { type: custom:glass-tile, entity: media_player.hisense_tv, name: Hisense TV, icon: mdi:television, size: small }
+          - type: custom:glass-popup
+            hash: "#activity"
+            name: Activity
+            icon: mdi:timeline-clock-outline
+            fit: dashboard
+            header: false
+            cards:
+              - { type: custom:glass-popup-header, name: Activity, icon: mdi:timeline-clock-outline }
+              - type: custom:glass-panel
+                glass: frosted
+                height: 100%
+                padding: 8
+                cards:
+                  - type: history-graph
+                    hours_to_show: 24
+                    entities:
+                      - { entity: switch.ws_wp_6ch_relay_relay_1, name: Switch 1 }
+                      - { entity: switch.ws_wp_6ch_relay_relay_2, name: Switch 2 }
+                      - { entity: switch.ws_wp_6ch_relay_relay_3, name: Switch 3 }
+                      - { entity: switch.ws_wp_6ch_relay_relay_4, name: Switch 4 }
+                      - { entity: switch.ws_wp_6ch_relay_relay_5, name: Switch 5 }
+                      - { entity: switch.ws_wp_6ch_relay_relay_6, name: Switch 6 }
+                      - { entity: media_player.office_speaker, name: Office speaker }
+                      - { entity: media_player.samsung_the_frame_50, name: Samsung Frame }
+                      - { entity: media_player.hisense_tv, name: Hisense TV }
+          - type: custom:glass-popup
+            hash: "#alerts"
+            name: Alerts
+            icon: mdi:bell-outline
+            fit: dashboard
+            header: false
+            cards:
+              - { type: custom:glass-popup-header, name: Alerts, icon: mdi:bell-outline }
+              - type: custom:glass-panel
+                glass: none
+                padding: 0
+                height: 100%
+                responsive: { mobile: { height: auto } }
+                cards:
+                  - type: custom:glass-notifications
+                    place: list
+                    alerts:
+                      - { id: camera_offline, level: alert, category: security, icon: mdi:cctv-off, title: Front door camera is offline, condition: { entity: camera.front_door, state: unavailable } }
+                      - { id: relay_offline, level: warning, category: devices, icon: mdi:light-switch-off, title: The switch board is offline, condition: { entity: switch.ws_wp_6ch_relay_relay_1, state: unavailable } }
+        main:
+          - type: custom:glass-panel
+            layout: column
+            glass: frosted
+            tile_glass: home
+            padding: 12
+            gap: 14
+            styles:
+              --glass-frosted-panel: linear-gradient(180deg, rgba(247,247,249,0.66), rgba(247,247,249,0.66))
+              --glass-frosted-saturate: 100%
+            dark:
+              styles:
+                --glass-frosted-panel: linear-gradient(180deg, rgba(30,30,33,0.66), rgba(30,30,33,0.66))
+                --glass-frosted-saturate: 100%
+            cards:
+              - type: custom:glass-panel
+                layout: grid
+                glass: none
+                tile_glass: home
+                gap: 14
+                columns: 6
+                row_heights: 184px 198px 128px
+                pages: true
+                pages_fill: true
+                responsive:
+                  mobile: { columns: 2, row_heights: "" }
+                cards:
+                  # Overview
+                  - type: custom:glass-panel
+                    role: sidebar
+                    view_layout: { span: 2, row_span: 2 }
+                    visibility: &ov [{ condition: select, group: aetosone_room, id: overview }]
+                    responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } }
+                    cards:
+                      - { type: custom:glass-clock-weather, weather: weather.home, icon_style: realistic, hourly_forecast: 0, daily_forecast: 4, styles: { --glass-clock-size: 96px } }
+                  - type: custom:glass-camera
+                    cameras: [*cam]
+                    show_events: false
+                    show_timeline: false
+                    show_switcher: false
+                    show_controls: false
+                    show_fullscreen: false
+                    zoom: false
+                    fit: cover
+                    badge_glass: liquid-gl
+                    popup_link: "#security"
+                    view_layout: { span: 4, row_span: 2 }
+                    visibility: *ov
+                    responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } }
+                  - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_1, name: Switch 1, icon: mdi:light-switch, visibility: *ov }
+                  - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_2, name: Switch 2, icon: mdi:light-switch, visibility: *ov }
+                  - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_3, name: Switch 3, icon: mdi:light-switch, visibility: *ov }
+                  - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_4, name: Switch 4, icon: mdi:light-switch, visibility: *ov }
+                  - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_5, name: Switch 5, icon: mdi:light-switch, visibility: *ov }
+                  - { type: custom:glass-tile, entity: switch.ws_wp_6ch_relay_relay_6, name: Switch 6, icon: mdi:light-switch, visibility: *ov }
+                  # Office
+                  - type: custom:glass-media
+                    entity: media_player.office_speaker
+                    show: player
+                    art_background: false
+                    controls_glass: flat
+                    accent_color: "#1c1c1e"
+                    dark: { accent_color: "#f2f2f7" }
+                    volume_bar: vertical
+                    view_layout: { span: 4, row_span: 2 }
+                    visibility: &of [{ condition: select, group: aetosone_room, id: office }]
+                    responsive: { mobile: { layout: tile, accent_color: accent, view_layout: { span: 2, row_span: 1 } } }
+                  - type: custom:glass-clock-weather
+                    weather: weather.home
+                    variant: tile
+                    icon_style: realistic
+                    sidebar_opens: tap
+                    sidebar: &wx
+                      title: Weather
+                      own: false
+                      width: 420
+                      cards:
+                        - type: custom:glass-clock-weather
+                          weather: weather.home
+                          show_clock: false
+                          show_date: false
+                          show_condition: true
+                          icon_style: realistic
+                          hourly_forecast: 5
+                          daily_forecast: 5
+                          details: [humidity, wind, sunrise, sunset]
+                          details_columns: 2
+                          dividers: true
+                          tap_action: { action: none }
+                    view_layout: { span: 2, row_span: 2 }
+                    visibility: *of
+                    responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: 116px } } }
+                  # TVs
+                  - { type: custom:glass-tile, entity: media_player.samsung_the_frame_50, name: Samsung The Frame 50, icon: mdi:television, size: large, show_state: true, color: "#7c8cf0", view_layout: { span: 3, row_span: 2 }, visibility: &tv [{ condition: select, group: aetosone_room, id: tvs }], responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } } }
+                  - { type: custom:glass-tile, entity: media_player.hisense_tv, name: Hisense TV, icon: mdi:television, size: large, show_state: true, color: "#5fb3a6", view_layout: { span: 3, row_span: 2 }, visibility: *tv, responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } } }
