@@ -24,15 +24,22 @@ const STYLE = `
   button { flex: none; min-height: 40px; padding: 0 20px; border: 0; border-radius: 20px; font: inherit; font-weight: 500;
     cursor: pointer; background: var(--primary-color); color: var(--text-primary-color, #fff); }
   button:focus-visible, a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
+  footer { line-height: 1.8; padding: 0 16px 24px; text-align: center; font-size: 14px; color: var(--secondary-text-color); }
   .alert { padding: 12px 16px; margin-bottom: 16px; border-radius: 12px; color: var(--primary-text-color);
     border: 1px solid var(--warning-color, #ffa600); }
 `;
+
+const INSPIRED_BY = "https://www.youtube.com/@martinargalas1";
+const POWERED_BY = "https://www.aetostechlabs.com";
 
 const el = (tag, props = {}, ...children) => {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...children);
   return node;
 };
+
+/** A link to another site, in a new tab. */
+const outside = (href, text) => el("a", { href, target: "_blank", rel: "noreferrer", textContent: text });
 
 const go = (path) => {
   history.pushState(null, "", path);
@@ -65,6 +72,10 @@ class AetosOneGlassStudio extends HTMLElement {
       el("style", { textContent: STYLE }),
       el("header", {}, this._menu, el("h1", { textContent: "Glass Studio" })),
       this._main,
+      el("footer", {},
+        el("div", {}, "Inspired by ", outside(INSPIRED_BY, "Martin Argalaš's videos")),
+        el("div", {}, "Powered by ", outside(POWERED_BY, "www.aetostechlabs.com")),
+      ),
     );
   }
 
@@ -133,7 +144,7 @@ class AetosOneGlassStudio extends HTMLElement {
       "The editor comes with Glass Cards, which is not installed. Open ",
       link("/marketplace", "Settings > Marketplace"),
       ", choose Add from link, paste ",
-      el("a", { href: url, target: "_blank", rel: "noreferrer", textContent: url }),
+      outside(url, url),
       ", install Glass Cards and reload this page.",
     );
   }

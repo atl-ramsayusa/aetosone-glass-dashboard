@@ -36,6 +36,8 @@ pytest
 
 ## Credit
 
+Inspired by [Martin Argalaš's videos](https://www.youtube.com/@martinargalas1).
+
 The cards and the editor (Dashboard Studio) are [Glass Cards](https://github.com/martinargalas/glass-cards) by Martin Argalaš (MIT). They are installed from his repository, not copied here.
 
 ---
