@@ -3,6 +3,7 @@
 Run these on their own: python -m pytest e2e (needs e2e/requirements.txt, and port 8123 free).
 """
 
+from contextlib import contextmanager
 import io
 import json
 import os
@@ -65,12 +66,32 @@ def tokens(tmp_path_factory):
     _install_glass_cards(config / "www/community/glass-cards")
     (config / "configuration.yaml").write_text("frontend:\nconfig:\nlovelace:\ninput_boolean:\ndemo:\n")
     OUTPUT.mkdir(exist_ok=True)
-    with (OUTPUT / "home-assistant.log").open("w") as log:
+    # The first start installs packages, and what needs one of them too early fails for good
+    # (the demo devices did, on GitHub). So start once for the packages, then for the tests.
+    with _home_assistant(tmp_path_factory.mktemp("packages"), "home-assistant-packages.log"):
+        installs, quiet = -1, 0
+        for _ in range(240):
+            log = (OUTPUT / "home-assistant-packages.log").read_text()
+            count = log.count("Attempting install of")
+            quiet = quiet + 1 if count == installs and "Home Assistant initialized" in log else 0
+            installs = count
+            if quiet == 12:
+                break
+            time.sleep(1)
+    with _home_assistant(config, "home-assistant.log") as process:
+        yield _onboard(process)
+
+
+@contextmanager
+def _home_assistant(config, log_name):
+    if not (config / "configuration.yaml").exists():
+        (config / "configuration.yaml").write_text("frontend:\ndemo:\n")
+    with (OUTPUT / log_name).open("w") as log:
         process = subprocess.Popen(
-            [sys.executable, "-m", "homeassistant", "-c", str(config)], stdout=log, stderr=log
+            [sys.executable, "-m", "homeassistant", "-v", "-c", str(config)], stdout=log, stderr=log
         )
         try:
-            yield _onboard(process)
+            yield process
         finally:
             process.terminate()
             process.wait(60)
