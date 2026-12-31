@@ -4,19 +4,24 @@ from homeassistant.config_entries import ConfigEntryState
 from homeassistant.data_entry_flow import FlowResultType
 from homeassistant.helpers import issue_registry as ir
 from homeassistant.setup import async_setup_component
+from pytest_homeassistant_custom_component.common import MockConfigEntry
 
 from custom_components.aetosone_glass_home.const import (
+    CONF_DASHBOARD,
     DOMAIN,
     ISSUE_NO_GLASS_CARDS,
+    STUDIO_URL_PATH,
     URL_PATH,
 )
 
 
-async def _add(hass):
+async def _add(hass, dashboard=True):
     assert await async_setup_component(hass, "lovelace", {})
     flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
     assert flow["type"] is FlowResultType.FORM
-    done = await hass.config_entries.flow.async_configure(flow["flow_id"], {})
+    done = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {CONF_DASHBOARD: dashboard}
+    )
     await hass.async_block_till_done()
     assert done["type"] is FlowResultType.CREATE_ENTRY
     return done["result"]
@@ -52,9 +57,42 @@ async def test_never_touches_an_existing_dashboard(hass):
     mine = object()
     hass.data[LOVELACE_DATA].dashboards[URL_PATH] = mine
     flow = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
-    assert flow["type"] is FlowResultType.ABORT
-    assert flow["reason"] == "address_taken"
+    flow = await hass.config_entries.flow.async_configure(
+        flow["flow_id"], {CONF_DASHBOARD: True}
+    )
+    assert flow["type"] is FlowResultType.FORM
+    assert flow["errors"] == {CONF_DASHBOARD: "address_taken"}
+
+    done = await hass.config_entries.flow.async_configure(flow["flow_id"], {CONF_DASHBOARD: False})
+    await hass.async_block_till_done()
+    assert done["result"].state is ConfigEntryState.LOADED
+    assert STUDIO_URL_PATH in hass.data[DATA_PANELS]
+    await hass.config_entries.async_remove(done["result"].entry_id)
     assert hass.data[LOVELACE_DATA].dashboards[URL_PATH] is mine
+
+
+async def test_the_studio_page(hass, hass_client):
+    entry = await _add(hass, dashboard=False)
+    panel = hass.data[DATA_PANELS][STUDIO_URL_PATH]
+    assert panel.require_admin
+    assert URL_PATH not in hass.data[DATA_PANELS]
+    client = await hass_client()
+    code = await client.get(panel.config["_panel_custom"]["module_url"])
+    assert code.status == 200
+    assert "aetosone-glass-studio" in await code.text()
+
+    assert await hass.config_entries.async_reload(entry.entry_id)
+    await hass.config_entries.async_unload(entry.entry_id)
+    assert STUDIO_URL_PATH not in hass.data[DATA_PANELS]
+
+
+async def test_an_entry_from_0_1_keeps_its_dashboard(hass):
+    assert await async_setup_component(hass, "lovelace", {})
+    entry = MockConfigEntry(domain=DOMAIN, data={})
+    entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    assert URL_PATH in hass.data[DATA_PANELS]
+    assert STUDIO_URL_PATH in hass.data[DATA_PANELS]
 
 
 async def test_says_when_glass_cards_is_missing(hass):
