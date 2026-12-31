@@ -185,7 +185,7 @@ views:
                 tile_glass: home
                 gap: 14
                 columns: 6
-                row_heights: 184px 198px 128px
+                row_heights: 184px 198px 128px auto
                 pages: true
                 pages_fill: true
                 responsive:
@@ -228,7 +228,7 @@ views:
                     accent_color: "#1c1c1e"
                     dark: { accent_color: "#f2f2f7" }
                     volume_bar: vertical
-                    view_layout: { span: 4, row_span: 2 }
+                    view_layout: { span: 4, row_span: 3 }
                     visibility: &of [{ condition: select, group: aetosone_room, id: office }]
                     responsive: { mobile: { layout: tile, accent_color: accent, view_layout: { span: 2, row_span: 1 } } }
                   - type: custom:glass-clock-weather
@@ -253,9 +253,20 @@ views:
                           details_columns: 2
                           dividers: true
                           tap_action: { action: none }
-                    view_layout: { span: 2, row_span: 2 }
+                    view_layout: { span: 2, row_span: 3 }
                     visibility: *of
                     responsive: { mobile: { view_layout: { span: 2, row_span: 1, height: 116px } } }
                   # TVs
-                  - { type: custom:glass-tile, entity: media_player.samsung_the_frame_50, name: Samsung The Frame 50, icon: mdi:television, size: large, show_state: true, color: "#7c8cf0", view_layout: { span: 3, row_span: 2 }, visibility: &tv [{ condition: select, group: aetosone_room, id: tvs }], responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } } }
-                  - { type: custom:glass-tile, entity: media_player.hisense_tv, name: Hisense TV, icon: mdi:television, size: large, show_state: true, color: "#5fb3a6", view_layout: { span: 3, row_span: 2 }, visibility: *tv, responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } } }
+                  - { type: custom:glass-tile, entity: media_player.samsung_the_frame_50, name: Samsung The Frame 50, icon: mdi:television, size: large, show_state: true, color: "#7c8cf0", view_layout: { span: 3, row_span: 3 }, visibility: &tv [{ condition: select, group: aetosone_room, id: tvs }], responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } } }
+                  - { type: custom:glass-tile, entity: media_player.hisense_tv, name: Hisense TV, icon: mdi:television, size: large, show_state: true, color: "#5fb3a6", view_layout: { span: 3, row_span: 3 }, visibility: *tv, responsive: { mobile: { view_layout: { span: 2, row_span: 1 } } } }
+                  # Every page
+                  - type: custom:glass-panel
+                    glass: none
+                    height: 24px
+                    view_layout: { span: 6 }
+                    responsive: { mobile: { view_layout: { span: 2 } } }
+                    cards:
+                      - type: heading
+                        heading: Powered by www.aetostechlabs.com
+                        heading_style: subtitle
+                        tap_action: { action: url, url_path: "https://www.aetostechlabs.com" }

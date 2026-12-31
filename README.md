@@ -30,3 +30,7 @@ pytest
 ## Credit
 
 The cards are [Glass Cards](https://github.com/martinargalas/glass-cards) by Martin Argalaš (MIT). They are installed from his repository, not copied here.
+
+---
+
+Powered by [www.aetostechlabs.com](https://www.aetostechlabs.com)
