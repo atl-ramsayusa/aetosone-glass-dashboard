@@ -1,0 +1,24 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Glass Home",
+        "description": "This adds the Glass Home dashboard to the sidebar. It needs Glass Cards from the Marketplace."
+      }
+    },
+    "abort": {
+      "address_taken": "A dashboard at /glass-home already exists. Delete or rename it first, then add this integration again."
+    }
+  },
+  "exceptions": {
+    "address_taken": {
+      "message": "Another dashboard already uses the address /glass-home."
+    }
+  },
+  "issues": {
+    "glass_cards_missing": {
+      "title": "Glass Cards is not installed",
+      "description": "The Glass Home dashboard needs Glass Cards. Open Settings > Marketplace > Add from link, paste {url}, install Glass Cards, then reload this integration and the browser."
+    }
+  }
+}

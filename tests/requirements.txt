@@ -1,0 +1,4 @@
+pytest-homeassistant-custom-component
+# Home Assistant 2026.10.4 pins these; the dashboard code imports them.
+habluetooth==7.1.2
+home-assistant-frontend==20260930.5
