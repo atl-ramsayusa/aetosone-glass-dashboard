@@ -67,9 +67,9 @@ Choose one way.
 
 It adds the finished dashboard to the sidebar. Use it on a new machine, or to start over.
 
-1. **Settings > Marketplace**, add `https://github.com/atl-ramsayusa/glassdoor-dashboard`, type **Integration**, then download **AetosOne Glass Home**.
+1. **Settings > Marketplace**, add `https://github.com/atl-ramsayusa/aetosone-glass-dashboard`, type **Integration**, then download **Aetosone-Glass-dashboard**.
 2. Restart Home Assistant.
-3. **Settings > Devices & services > Add integration > AetosOne Glass Home**.
+3. **Settings > Devices & services > Add integration > Aetosone-Glass-dashboard**.
 
 It never replaces a dashboard that already uses the address `/glass-home`. If you made Glass Home by hand,
 turn **Add the Glass Home dashboard** off: you get the Glass Studio page and keep your dashboard.

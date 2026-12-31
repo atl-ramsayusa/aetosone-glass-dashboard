@@ -1,6 +1,6 @@
-# glassdoor-dashboard
+# Aetosone-Glass-dashboard
 
-**AetosOne Glass Home**: a Home Assistant integration with three parts.
+A Home Assistant integration with three parts.
 
 - **Glass Studio**, a sidebar page that opens your dashboards in the visual editor of Glass Cards.
 - **Smart Home**, a dashboard that builds itself: every device, by room, and it follows your home.
@@ -11,9 +11,9 @@
 ## Install
 
 1. Install [Glass Cards](https://github.com/martinargalas/glass-cards) from the Marketplace (HACS): add its link, type **Dashboard**.
-2. Add `https://github.com/atl-ramsayusa/glassdoor-dashboard` the same way, type **Integration**, and download **AetosOne Glass Home**.
+2. Add `https://github.com/atl-ramsayusa/aetosone-glass-dashboard` the same way, type **Integration**, and download **Aetosone-Glass-dashboard**.
 3. Restart Home Assistant.
-4. **Settings > Devices & services > Add integration > AetosOne Glass Home**.
+4. **Settings > Devices & services > Add integration > Aetosone-Glass-dashboard**.
 
    Leave **Add the Glass Home dashboard** off if you already have a dashboard at `/glass-home`. Yours stays as it is.
 
@@ -57,12 +57,16 @@ Inspired by [Martin Argalaš's videos](https://www.youtube.com/@martinargalas1).
 
 The cards and the editor (Dashboard Studio) are [Glass Cards](https://github.com/martinargalas/glass-cards) by Martin Argalaš (MIT). They are installed from his repository, not copied here.
 
+## Licence
+
+[MIT](LICENSE)
+
 ---
 
 Powered by [www.aetostechlabs.com](https://www.aetostechlabs.com)
 
 ## Tests and releases
 
-GitHub Actions checks every pull request: the integration's tests, Home Assistant's own validation, and a real Home Assistant with Glass Cards where a browser uses the editor and Smart Home at PC, tablet and phone size.
+GitHub Actions checks every pull request: the integration's tests, Home Assistant's own validation, the Marketplace's (HACS) validation, and a real Home Assistant with Glass Cards where a browser uses the editor and Smart Home at PC, tablet and phone size.
 
 To release, raise `version` in `custom_components/aetosone_glass_home/manifest.json` and merge. Once the tests on `main` pass, a GitHub release with that version is made, and the Marketplace offers it as an update.

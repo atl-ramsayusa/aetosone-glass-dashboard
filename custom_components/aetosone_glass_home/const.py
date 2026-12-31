@@ -1,4 +1,4 @@
-"""Constants for AetosOne Glass Home."""
+"""Constants for Aetosone-Glass-dashboard."""
 
 DOMAIN = "aetosone_glass_home"
 

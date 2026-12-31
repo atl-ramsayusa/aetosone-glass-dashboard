@@ -898,7 +898,7 @@ if (!customElements.get("ll-strategy-dashboard-aetosone-smart-home")) {
     strategyType: "dashboard",
     name: "Smart Home",
     description: "Clock, weather, calendars, people, rooms and every device. It builds itself and follows your home.",
-    documentationURL: "https://github.com/atl-ramsayusa/glassdoor-dashboard",
+    documentationURL: "https://github.com/atl-ramsayusa/aetosone-glass-dashboard",
   });
   // Glass Cards may load before or after this file
   if (window.GlassCards) defineCards(window.GlassCards);

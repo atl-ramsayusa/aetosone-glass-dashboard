@@ -1,4 +1,4 @@
-"""AetosOne Glass Home: the Glass Studio page, Smart Home and the Glass Home dashboard.
+"""Aetosone-Glass-dashboard: the Glass Studio page, Smart Home and the Glass Home dashboard.
 
 Glass Studio lists the dashboards and opens them in Dashboard Studio, the editor that
 comes with Glass Cards. Glass Home is optional and an ordinary stored dashboard, so the
