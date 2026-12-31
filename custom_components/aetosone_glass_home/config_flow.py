@@ -1,4 +1,4 @@
-"""Set up AetosOne Glass Home from the user interface."""
+"""Set up Aetosone-Glass-dashboard from the user interface."""
 
 from __future__ import annotations
 

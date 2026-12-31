@@ -1,6 +1,6 @@
-# glassdoor-dashboard
+# Aetosone-Glass-dashboard
 
-**AetosOne Glass Home**: a Home Assistant integration with three parts.
+A Home Assistant integration with three parts.
 
 - **Glass Studio**, a sidebar page that opens your dashboards in the visual editor of Glass Cards.
 - **Smart Home**, a dashboard that builds itself: every device, by room, and it follows your home.
@@ -11,9 +11,9 @@
 ## Install
 
 1. Install [Glass Cards](https://github.com/martinargalas/glass-cards) from the Marketplace (HACS): add its link, type **Dashboard**.
-2. Add `https://github.com/atl-ramsayusa/glassdoor-dashboard` the same way, type **Integration**, and download **AetosOne Glass Home**.
+2. Add `https://github.com/atl-ramsayusa/glassdoor-dashboard` the same way, type **Integration**, and download **Aetosone-Glass-dashboard**.
 3. Restart Home Assistant.
-4. **Settings > Devices & services > Add integration > AetosOne Glass Home**.
+4. **Settings > Devices & services > Add integration > Aetosone-Glass-dashboard**.
 
    Leave **Add the Glass Home dashboard** off if you already have a dashboard at `/glass-home`. Yours stays as it is.
 
