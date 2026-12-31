@@ -1,0 +1,4 @@
+homeassistant==2026.12.3
+pyspeex-noise
+playwright
+pytest

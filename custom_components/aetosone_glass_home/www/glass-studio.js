@@ -2,6 +2,11 @@
  * The Glass Studio page: lists the dashboards and opens one in Dashboard Studio, the editor
  * inside Glass Cards. It opens it the documented way, with ?glass-studio=<dashboard> in the
  * dashboard's own address, so nothing here depends on the inside of Glass Cards.
+ *
+ * The dashboard is opened with a full page load. Home Assistant loads the card files once per
+ * page load, so a tab that was open before Glass Cards was installed or updated, or that failed
+ * to load it once, has no editor: moving inside the open page would show the dashboard and
+ * nothing else.
  */
 
 const STYLE = `
@@ -23,6 +28,7 @@ const STYLE = `
   ha-icon { color: var(--state-icon-color, var(--secondary-text-color)); }
   button { flex: none; min-height: 40px; padding: 0 20px; border: 0; border-radius: 20px; font: inherit; font-weight: 500;
     cursor: pointer; background: var(--primary-color); color: var(--text-primary-color, #fff); }
+  button:disabled { opacity: 0.6; cursor: progress; }
   button:focus-visible, a:focus-visible { outline: 2px solid var(--primary-color); outline-offset: 2px; }
   footer { line-height: 1.8; padding: 0 16px 24px; text-align: center; font-size: 14px; color: var(--secondary-text-color); }
   .alert { padding: 12px 16px; margin-bottom: 16px; border-radius: 12px; color: var(--primary-text-color);
@@ -55,6 +61,28 @@ const link = (path, text) => {
     go(path);
   });
   return a;
+};
+
+/**
+ * Makes sure the browser can load the editor, and says why when it can't. `cache: "reload"` also
+ * replaces an old copy the browser kept.
+ */
+const checkGlassCards = async (resourceUrl) => {
+  const cards = new URL(resourceUrl, location.origin);
+  // glass-cards-loader.js, the other way to install, loads glass-cards.js from its own folder
+  const files = [cards, new URL("glass-editor.js", cards)];
+  for (const file of files) {
+    let status;
+    try {
+      const response = await fetch(file, { cache: "reload" });
+      await response.arrayBuffer(); // the copy is kept only once it is read
+      if (response.ok) continue;
+      status = `error ${response.status}`;
+    } catch {
+      status = "no answer";
+    }
+    throw new Error(`${file.pathname.split("/").pop()} could not be loaded (${status})`);
+  }
 };
 
 const hasGlass = (node) =>
@@ -112,7 +140,8 @@ class AetosOneGlassStudio extends HTMLElement {
       this._hass.callWS({ type: "lovelace/resources" }),
       this._hass.callWS({ type: "lovelace/dashboards/list" }),
     ]);
-    const installed = resources.some((r) => r.url.includes("glass-cards"));
+    this._resource = resources.find((r) => r.url.includes("glass-cards"))?.url;
+    const installed = !!this._resource;
     const rows = await Promise.all(
       dashboards.map(async (d) => ({
         ...d,
@@ -161,10 +190,32 @@ class AetosOneGlassStudio extends HTMLElement {
     if (installed && !yaml) {
       const edit = el("button", { type: "button", textContent: "Edit" });
       edit.setAttribute("aria-label", `Edit ${d.title}`);
-      edit.addEventListener("click", () => go(`/${d.url_path}/0?glass-studio=${encodeURIComponent(d.url_path)}`));
+      edit.addEventListener("click", () => this._edit(d, edit));
       row.append(edit);
     }
     return row;
+  }
+
+  async _edit(d, button) {
+    this._problem?.remove();
+    button.disabled = true;
+    button.textContent = "Opening…";
+    try {
+      await checkGlassCards(this._resource);
+      location.assign(`/${d.url_path}/0?glass-studio=${encodeURIComponent(d.url_path)}`);
+    } catch (err) {
+      this._problem = el(
+        "div",
+        { className: "alert", role: "alert" },
+        `The editor could not be opened: ${err.message}. Open `,
+        link("/marketplace", "Settings > Marketplace"),
+        ", choose Glass Cards, download it again, then press Edit once more.",
+      );
+      this._main.prepend(this._problem);
+      this._problem.scrollIntoView({ block: "center" });
+      button.disabled = false;
+      button.textContent = "Edit";
+    }
   }
 }
 
