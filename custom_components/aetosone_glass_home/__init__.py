@@ -1,9 +1,12 @@
-"""AetosOne Glass Home: the Glass Studio page and the Glass Home dashboard.
+"""AetosOne Glass Home: the Glass Studio page, Smart Home and the Glass Home dashboard.
 
 Glass Studio lists the dashboards and opens them in Dashboard Studio, the editor that
 comes with Glass Cards. Glass Home is optional and an ordinary stored dashboard, so the
 visual editor and Dashboard Studio can change it. The bundled dashboard.yaml is only its
 first content.
+
+Smart Home is a dashboard that builds itself in the browser (www/smart-home.js). It is offered
+under Settings > Dashboards > Add dashboard.
 """
 
 from __future__ import annotations
@@ -76,6 +79,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     if with_dashboard:
         await _async_add_dashboard(hass)
     await _async_add_studio(hass)
+    frontend.add_extra_js_url(hass, await _async_smart_home_url(hass))
     await _async_check_glass_cards(hass)
     return True
 
@@ -83,6 +87,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Take both out of the sidebar. The dashboard's content stays stored."""
     frontend.async_remove_panel(hass, STUDIO_URL_PATH)
+    frontend.remove_extra_js_url(hass, await _async_smart_home_url(hass))
     if entry.data.get(CONF_DASHBOARD, True):
         frontend.async_remove_panel(hass, URL_PATH)
         hass.data[LOVELACE_DATA].dashboards.pop(URL_PATH, None)
@@ -129,6 +134,12 @@ async def _async_add_studio(hass: HomeAssistant) -> None:
         config={"glass_cards_url": GLASS_CARDS_URL},
         require_admin=True,
     )
+
+
+async def _async_smart_home_url(hass: HomeAssistant) -> str:
+    """Return the address of Smart Home's code. A new version is a new address."""
+    version = (await async_get_integration(hass, DOMAIN)).version
+    return f"{STATIC_URL}/smart-home.js?v={version}"
 
 
 def _bundled() -> dict[str, Any]:

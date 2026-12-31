@@ -143,12 +143,11 @@ class AetosOneGlassStudio extends HTMLElement {
     this._resource = resources.find((r) => r.url.includes("glass-cards"))?.url;
     const installed = !!this._resource;
     const rows = await Promise.all(
-      dashboards.map(async (d) => ({
-        ...d,
-        glass: await this._hass
-          .callWS({ type: "lovelace/config", url_path: d.url_path })
-          .then(hasGlass, () => false), // a new dashboard has no content yet
-      })),
+      dashboards.map(async (d) => {
+        // a new dashboard has no content yet
+        const config = await this._hass.callWS({ type: "lovelace/config", url_path: d.url_path }).catch(() => ({}));
+        return { ...d, glass: hasGlass(config), automatic: !!config.strategy };
+      }),
     );
     rows.sort((a, b) => b.glass - a.glass || a.title.localeCompare(b.title));
 
@@ -184,10 +183,10 @@ class AetosOneGlassStudio extends HTMLElement {
       "div",
       { className: "text" },
       el("div", { className: "name" }, link(`/${d.url_path}`, d.title)),
-      el("div", { className: "note", textContent: yaml ? "Kept in a YAML file, so it can't be edited here" : d.glass ? "Glass dashboard" : "No glass dashboard in it yet" }),
+      el("div", { className: "note", textContent: yaml ? "Kept in a YAML file, so it can't be edited here" : d.automatic ? "Builds itself. To change its settings, open it and use its pencil button" : d.glass ? "Glass dashboard" : "No glass dashboard in it yet" }),
     );
     const row = el("li", {}, el("ha-icon", { icon: d.icon || "mdi:view-dashboard" }), text);
-    if (installed && !yaml) {
+    if (installed && !yaml && !d.automatic) {
       const edit = el("button", { type: "button", textContent: "Edit" });
       edit.setAttribute("aria-label", `Edit ${d.title}`);
       edit.addEventListener("click", () => this._edit(d, edit));
