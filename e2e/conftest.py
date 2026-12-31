@@ -100,11 +100,13 @@ def _onboard(process):
     entry = _post(f"/api/config/config_entries/flow/{flow['flow_id']}", {"dashboard": True}, token)
     assert entry["type"] == "create_entry"
     # the first start installs packages; pages opened meanwhile stay on Home Assistant's "Loading"
-    for _ in range(300):
-        if _get("/api/config", token)["state"] == "RUNNING":
+    for _ in range(120):
+        if _get("/api/config", token)["state"] == "RUNNING" and any(
+            state["entity_id"] == "light.bed_light" for state in _get("/api/states", token)
+        ):
             return tokens
         time.sleep(1)
-    pytest.fail("Home Assistant did not finish starting")
+    pytest.fail(f"Home Assistant did not start with its demo devices:\n{(OUTPUT / 'home-assistant.log').read_text()[-6000:]}")
 
 
 @pytest.fixture(scope="session")

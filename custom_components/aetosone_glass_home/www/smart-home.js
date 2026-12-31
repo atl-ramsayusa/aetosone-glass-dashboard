@@ -281,7 +281,7 @@ export function buildDashboard(settings, hass) {
       c.show_room_badges && rooms.length > 0 && { type: "custom:aetosone-badges", by: "room", rooms_first: c.rooms_first, hidden_rooms: c.hidden_rooms, show_empty_rooms: c.show_empty_rooms, ...options },
       ...(favorites.length ? [divider("Favourites"), { ...plainPanel(favorites.map((entity) => ({ type: "custom:glass-tile", entity, size: "small" }))), layout: "grid", min_column_width: 150, row_height: 120, gap: 12 }] : []),
       ...(c.show_rooms && rooms.length ? [divider("Rooms"), roomGrid(phone ? 2 : (c.columns ?? 3))] : []),
-      ...(c.show_no_room && noRoom.length ? [divider(rooms.length ? "Not in a room yet" : "Devices"), { type: "custom:aetosone-devices", room: NO_ROOM, header: false, ...options }] : []),
+      ...((c.show_no_room && noRoom.length) || !devices.some((d) => !d.system) ? [divider(rooms.length ? "Not in a room yet" : "Devices"), { type: "custom:aetosone-devices", room: NO_ROOM, header: false, ...options }] : []),
       { type: "heading", heading: "Powered by www.aetostechlabs.com", heading_style: "subtitle", tap_action: { action: "url", url_path: "https://www.aetostechlabs.com" } },
     ].filter(Boolean);
 
